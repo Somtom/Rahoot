@@ -1,6 +1,7 @@
-import { QuizzWithId } from "@rahoot/common/types/game"
+import { Quizz, QuizzWithId } from "@rahoot/common/types/game"
 import fs from "fs"
 import { resolve } from "path"
+import { v4 as uuid } from "uuid"
 
 const inContainerPath = process.env.CONFIG_PATH
 
@@ -124,6 +125,40 @@ class Config {
 
       return []
     }
+  }
+
+  static saveQuizz(quizz: Quizz): string {
+    const id = uuid().slice(0, 8)
+    const filename = `${id}.json`
+
+    fs.writeFileSync(
+      getPath(`quizz/${filename}`),
+      JSON.stringify(quizz, null, 2)
+    )
+
+    return id
+  }
+
+  static updateQuizz(id: string, quizz: Quizz): void {
+    const filename = `${id}.json`
+    const filePath = getPath(`quizz/${filename}`)
+
+    if (!fs.existsSync(filePath)) {
+      throw new Error("Quiz not found")
+    }
+
+    fs.writeFileSync(filePath, JSON.stringify(quizz, null, 2))
+  }
+
+  static deleteQuizz(id: string): void {
+    const filename = `${id}.json`
+    const filePath = getPath(`quizz/${filename}`)
+
+    if (!fs.existsSync(filePath)) {
+      throw new Error("Quiz not found")
+    }
+
+    fs.unlinkSync(filePath)
   }
 }
 

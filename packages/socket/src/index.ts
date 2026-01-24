@@ -5,11 +5,110 @@ import Config from "@rahoot/socket/services/config"
 import Game from "@rahoot/socket/services/game"
 import Registry from "@rahoot/socket/services/registry"
 import { withGame } from "@rahoot/socket/utils/game"
+import express from "express"
+import { createServer } from "http"
 import { Server as ServerIO } from "socket.io"
 
-const io: Server = new ServerIO({
+// Create Express app for REST API
+const app = express()
+app.use(express.json())
+
+// CORS middleware for REST API - allow all origins (local network app)
+app.use((req, res, next) => {
+  res.header("Access-Control-Allow-Origin", req.headers.origin || "*")
+  res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+  res.header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(200)
+  }
+  next()
+})
+
+// Auth middleware - checks manager password
+const authMiddleware = (
+  req: express.Request,
+  res: express.Response,
+  next: express.NextFunction
+) => {
+  const authHeader = req.headers.authorization
+  if (!authHeader) {
+    return res.status(401).json({ error: "Authorization header required" })
+  }
+  const password = authHeader.replace("Bearer ", "")
+  const config = Config.game()
+  if (password !== config.managerPassword) {
+    return res.status(403).json({ error: "Invalid password" })
+  }
+  next()
+}
+
+// REST API routes for quiz editor
+app.get("/api/quizzes", authMiddleware, (req, res) => {
+  try {
+    const quizzes = Config.quizz()
+    res.json(quizzes)
+  } catch (error) {
+    res.status(500).json({ error: "Failed to load quizzes" })
+  }
+})
+
+app.get("/api/quizzes/:id", authMiddleware, (req, res) => {
+  try {
+    const id = req.params.id as string
+    const quizzes = Config.quizz()
+    const quiz = quizzes.find((q) => q.id === id)
+    if (!quiz) {
+      return res.status(404).json({ error: "Quiz not found" })
+    }
+    res.json(quiz)
+  } catch (error) {
+    res.status(500).json({ error: "Failed to load quiz" })
+  }
+})
+
+app.post("/api/quizzes", authMiddleware, (req, res) => {
+  try {
+    const quiz = req.body
+    if (!quiz.subject || !quiz.questions) {
+      return res.status(400).json({ error: "Subject and questions required" })
+    }
+    const id = Config.saveQuizz(quiz)
+    res.status(201).json({ id, ...quiz })
+  } catch (error) {
+    res.status(500).json({ error: "Failed to create quiz" })
+  }
+})
+
+app.put("/api/quizzes/:id", authMiddleware, (req, res) => {
+  try {
+    const id = req.params.id as string
+    const quiz = req.body
+    if (!quiz.subject || !quiz.questions) {
+      return res.status(400).json({ error: "Subject and questions required" })
+    }
+    Config.updateQuizz(id, quiz)
+    res.json({ id, ...quiz })
+  } catch (error) {
+    res.status(500).json({ error: "Failed to update quiz" })
+  }
+})
+
+app.delete("/api/quizzes/:id", authMiddleware, (req, res) => {
+  try {
+    const id = req.params.id as string
+    Config.deleteQuizz(id)
+    res.status(204).send()
+  } catch (error) {
+    res.status(500).json({ error: "Failed to delete quiz" })
+  }
+})
+
+// Create HTTP server
+const httpServer = createServer(app)
+
+const io: Server = new ServerIO(httpServer, {
   cors: {
-    origin: [env.WEB_ORIGIN],
+    origin: true, // Allow all origins (local network app, password-protected)
   },
 })
 Config.init()
@@ -18,7 +117,8 @@ const registry = Registry.getInstance()
 const port = 3001
 
 console.log(`Socket server running on port ${port}`)
-io.listen(Number(port))
+console.log(`REST API available at http://localhost:${port}/api/quizzes`)
+httpServer.listen(Number(port))
 
 io.on("connection", (socket) => {
   console.log(
@@ -130,6 +230,10 @@ io.on("connection", (socket) => {
     withGame(gameId, socket, (game) => game.showLeaderboard())
   )
 
+  socket.on("manager:showDiscussion", ({ gameId }) =>
+    withGame(gameId, socket, (game) => game.showDiscussion())
+  )
+
   socket.on("disconnect", () => {
     console.log(`A user disconnected : ${socket.id}`)
 
@@ -161,19 +265,27 @@ io.on("connection", (socket) => {
       return
     }
 
+    // Mark player as disconnected (even before game starts)
+    player.connected = false
+    io.to(game.gameId).emit("game:totalPlayers", game.players.length)
+
     if (!game.started) {
-      game.players = game.players.filter((p) => p.id !== socket.id)
+      // Give player 10 seconds to reconnect before removing them
+      console.log(`Player ${player.username} disconnected, waiting for reconnect...`)
 
-      io.to(game.manager.id).emit("manager:removePlayer", player.id)
-      io.to(game.gameId).emit("game:totalPlayers", game.players.length)
-
-      console.log(`Removed player ${player.username} from game ${game.gameId}`)
+      setTimeout(() => {
+        // Check if player is still disconnected
+        const currentPlayer = game.players.find((p) => p.clientId === player.clientId)
+        if (currentPlayer && !currentPlayer.connected) {
+          game.players = game.players.filter((p) => p.clientId !== player.clientId)
+          io.to(game.manager.id).emit("manager:removePlayer", currentPlayer.id)
+          io.to(game.gameId).emit("game:totalPlayers", game.players.length)
+          console.log(`Removed player ${player.username} from game ${game.gameId} (reconnect timeout)`)
+        }
+      }, 10000)
 
       return
     }
-
-    player.connected = false
-    io.to(game.gameId).emit("game:totalPlayers", game.players.length)
   })
 })
 

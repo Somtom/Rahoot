@@ -1,0 +1,11 @@
+services:
+  rahoot:
+    build: .
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    volumes:
+      - ./config:/app/config
+    environment:
+      - WEB_ORIGIN=http://${HOST_IP:-localhost}:3000
+      - SOCKET_URL=http://${HOST_IP:-localhost}:3001

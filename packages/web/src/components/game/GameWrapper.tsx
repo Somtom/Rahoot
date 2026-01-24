@@ -16,14 +16,16 @@ type Props = PropsWithChildren & {
   statusName: Status | undefined
   onNext?: () => void
   manager?: boolean
+  nextButtonText?: string | null
 }
 
-const GameWrapper = ({ children, statusName, onNext, manager }: Props) => {
+const GameWrapper = ({ children, statusName, onNext, manager, nextButtonText }: Props) => {
   const { isConnected } = useSocket()
   const { player } = usePlayerStore()
   const { questionStates, setQuestionStates } = useQuestionStore()
   const [isDisabled, setIsDisabled] = useState(false)
-  const next = statusName ? MANAGER_SKIP_BTN[statusName] : null
+  const defaultNext = statusName ? MANAGER_SKIP_BTN[statusName] : null
+  const next = nextButtonText !== undefined ? nextButtonText : defaultNext
 
   useEvent("game:updateQuestion", ({ current, total }) => {
     setQuestionStates({

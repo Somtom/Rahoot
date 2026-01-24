@@ -8,6 +8,7 @@ export const STATUS = {
   SELECT_ANSWER: "SELECT_ANSWER",
   SHOW_RESULT: "SHOW_RESULT",
   SHOW_RESPONSES: "SHOW_RESPONSES",
+  SHOW_DISCUSSION: "SHOW_DISCUSSION",
   SHOW_LEADERBOARD: "SHOW_LEADERBOARD",
   FINISHED: "FINISHED",
   WAIT: "WAIT",
@@ -45,6 +46,12 @@ type ManagerExtraStatus = {
     responses: Record<number, number>
     correct: number
     answers: string[]
+    image?: string
+    hasDiscussion?: boolean
+  }
+  SHOW_DISCUSSION: {
+    title: string
+    content: string
     image?: string
   }
   SHOW_LEADERBOARD: { oldLeaderboard: Player[]; leaderboard: Player[] }

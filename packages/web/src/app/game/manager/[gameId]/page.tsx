@@ -7,6 +7,7 @@ import Leaderboard from "@rahoot/web/components/game/states/Leaderboard"
 import Podium from "@rahoot/web/components/game/states/Podium"
 import Prepared from "@rahoot/web/components/game/states/Prepared"
 import Question from "@rahoot/web/components/game/states/Question"
+import Discussion from "@rahoot/web/components/game/states/Discussion"
 import Responses from "@rahoot/web/components/game/states/Responses"
 import Room from "@rahoot/web/components/game/states/Room"
 import Start from "@rahoot/web/components/game/states/Start"
@@ -71,6 +72,15 @@ const ManagerGame = () => {
         break
 
       case STATUS.SHOW_RESPONSES:
+        if (status.data.hasDiscussion) {
+          socket?.emit("manager:showDiscussion", { gameId })
+        } else {
+          socket?.emit("manager:showLeaderboard", { gameId })
+        }
+
+        break
+
+      case STATUS.SHOW_DISCUSSION:
         socket?.emit("manager:showLeaderboard", { gameId })
 
         break
@@ -120,14 +130,25 @@ const ManagerGame = () => {
 
       break
 
+    case STATUS.SHOW_DISCUSSION:
+      component = <Discussion data={status.data} />
+
+      break
+
     case STATUS.FINISHED:
       component = <Podium data={status.data} />
 
       break
   }
 
+  // Determine button text - show "Discussion" if there's a discussion slide
+  let nextButtonText: string | undefined
+  if (status?.name === STATUS.SHOW_RESPONSES && status.data.hasDiscussion) {
+    nextButtonText = "Discussion"
+  }
+
   return (
-    <GameWrapper statusName={status?.name} onNext={handleSkip} manager>
+    <GameWrapper statusName={status?.name} onNext={handleSkip} manager nextButtonText={nextButtonText}>
       {component}
     </GameWrapper>
   )

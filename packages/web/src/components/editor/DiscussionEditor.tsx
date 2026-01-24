@@ -1,0 +1,148 @@
+"use client"
+
+import { DiscussionSlide } from "@rahoot/common/types/game"
+import { useEditor, EditorContent } from "@tiptap/react"
+import StarterKit from "@tiptap/starter-kit"
+import clsx from "clsx"
+
+type Props = {
+  discussion: DiscussionSlide
+  onChange: (discussion: DiscussionSlide) => void
+}
+
+const MenuButton = ({
+  onClick,
+  active,
+  children,
+}: {
+  onClick: () => void
+  active?: boolean
+  children: React.ReactNode
+}) => (
+  <button
+    type="button"
+    onClick={onClick}
+    className={clsx(
+      "rounded px-2 py-1 text-sm font-medium transition-colors",
+      active ? "bg-gray-700 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+    )}
+  >
+    {children}
+  </button>
+)
+
+const DiscussionEditor = ({ discussion, onChange }: Props) => {
+  const editor = useEditor({
+    extensions: [StarterKit],
+    content: discussion.content,
+    editorProps: {
+      attributes: {
+        class: "prose prose-sm max-w-none focus:outline-none min-h-[150px] px-4 py-3",
+      },
+    },
+    onUpdate: ({ editor }) => {
+      // Convert HTML to simple markdown-like format for display
+      const html = editor.getHTML()
+      onChange({ ...discussion, content: htmlToSimpleMarkdown(html) })
+    },
+  })
+
+  return (
+    <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
+      <div className="mb-3">
+        <label className="mb-1 block text-sm font-medium text-gray-700">
+          Discussion Title
+        </label>
+        <input
+          type="text"
+          value={discussion.title}
+          onChange={(e) => onChange({ ...discussion, title: e.target.value })}
+          placeholder="Enter discussion slide title..."
+          className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
+        />
+      </div>
+
+      <div className="mb-3">
+        <label className="mb-1 block text-sm font-medium text-gray-700">
+          Image URL (optional)
+        </label>
+        <input
+          type="text"
+          value={discussion.image || ""}
+          onChange={(e) =>
+            onChange({ ...discussion, image: e.target.value || undefined })
+          }
+          placeholder="https://example.com/image.jpg"
+          className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label className="mb-1 block text-sm font-medium text-gray-700">
+          Content
+        </label>
+        {editor && (
+          <div className="mb-2 flex flex-wrap gap-1">
+            <MenuButton
+              onClick={() => editor.chain().focus().toggleBold().run()}
+              active={editor.isActive("bold")}
+            >
+              Bold
+            </MenuButton>
+            <MenuButton
+              onClick={() => editor.chain().focus().toggleItalic().run()}
+              active={editor.isActive("italic")}
+            >
+              Italic
+            </MenuButton>
+            <MenuButton
+              onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
+              active={editor.isActive("heading", { level: 2 })}
+            >
+              Heading
+            </MenuButton>
+            <MenuButton
+              onClick={() => editor.chain().focus().toggleBulletList().run()}
+              active={editor.isActive("bulletList")}
+            >
+              Bullet List
+            </MenuButton>
+            <MenuButton
+              onClick={() => editor.chain().focus().toggleOrderedList().run()}
+              active={editor.isActive("orderedList")}
+            >
+              Numbered List
+            </MenuButton>
+          </div>
+        )}
+        <div className="overflow-hidden rounded-lg border border-gray-300 bg-white">
+          <EditorContent editor={editor} />
+        </div>
+        <p className="mt-1 text-xs text-gray-500">
+          Use the toolbar or type directly. Content will be displayed on the discussion slide.
+        </p>
+      </div>
+    </div>
+  )
+}
+
+// Helper to convert TipTap HTML to simple markdown-like format
+function htmlToSimpleMarkdown(html: string): string {
+  return html
+    .replace(/<h2>(.*?)<\/h2>/g, "## $1\n")
+    .replace(/<h3>(.*?)<\/h3>/g, "### $1\n")
+    .replace(/<strong>(.*?)<\/strong>/g, "**$1**")
+    .replace(/<em>(.*?)<\/em>/g, "*$1*")
+    .replace(/<li><p>(.*?)<\/p><\/li>/g, "- $1\n")
+    .replace(/<li>(.*?)<\/li>/g, "- $1\n")
+    .replace(/<ul>/g, "")
+    .replace(/<\/ul>/g, "")
+    .replace(/<ol>/g, "")
+    .replace(/<\/ol>/g, "")
+    .replace(/<p>(.*?)<\/p>/g, "$1\n")
+    .replace(/<br\s*\/?>/g, "\n")
+    .replace(/<[^>]+>/g, "")
+    .trim()
+}
+
+export default DiscussionEditor

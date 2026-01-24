@@ -1,0 +1,35 @@
+{
+  "subject": "Sample Quiz with Discussions",
+  "questions": [
+    {
+      "question": "What is 2 + 2?",
+      "answers": ["3", "4", "5", "6"],
+      "solution": 1,
+      "cooldown": 5,
+      "time": 20,
+      "discussionSlide": {
+        "title": "Basic Addition",
+        "content": "## Key Points\n\n- 2 + 2 = 4\n- This is a fundamental math operation\n\n## Remember\n\nAddition is commutative: 2 + 2 = 2 + 2"
+      }
+    },
+    {
+      "question": "What color is the sky on a clear day?",
+      "answers": ["Red", "Green", "Blue", "Yellow"],
+      "solution": 2,
+      "cooldown": 5,
+      "time": 15
+    },
+    {
+      "question": "Which planet is known as the Red Planet?",
+      "answers": ["Venus", "Jupiter", "Mars", "Saturn"],
+      "solution": 2,
+      "cooldown": 5,
+      "time": 20,
+      "discussionSlide": {
+        "title": "Mars - The Red Planet",
+        "content": "## Why is Mars red?\n\n- Iron oxide (rust) on its surface gives Mars its red color\n- Mars has the largest volcano in our solar system: Olympus Mons\n\n## Fun Facts\n\n- A day on Mars is about 24.6 hours\n- Mars has two small moons: Phobos and Deimos",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/800px-OSIRIS_Mars_true_color.jpg"
+      }
+    }
+  ]
+}

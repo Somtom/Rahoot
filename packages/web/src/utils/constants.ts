@@ -1,4 +1,5 @@
 import Answers from "@rahoot/web/components/game/states/Answers"
+import Discussion from "@rahoot/web/components/game/states/Discussion"
 import Leaderboard from "@rahoot/web/components/game/states/Leaderboard"
 import Podium from "@rahoot/web/components/game/states/Podium"
 import Prepared from "@rahoot/web/components/game/states/Prepared"
@@ -48,6 +49,7 @@ export const GAME_STATE_COMPONENTS_MANAGER = {
   ...GAME_STATE_COMPONENTS,
   [STATUS.SHOW_ROOM]: Room,
   [STATUS.SHOW_RESPONSES]: Responses,
+  [STATUS.SHOW_DISCUSSION]: Discussion,
   [STATUS.SHOW_LEADERBOARD]: Leaderboard,
   [STATUS.FINISHED]: Podium,
 }
@@ -62,7 +64,7 @@ export const SFX_PODIUM_SECOND = "/sounds/second.mp3"
 export const SFX_PODIUM_FIRST = "/sounds/first.mp3"
 export const SFX_SNEAR_ROOL = "/sounds/snearRoll.mp3"
 
-export const MANAGER_SKIP_BTN = {
+export const MANAGER_SKIP_BTN: Record<string, string | null> = {
   [STATUS.SHOW_ROOM]: "Start Game",
   [STATUS.SHOW_START]: null,
   [STATUS.SHOW_PREPARED]: null,
@@ -70,6 +72,7 @@ export const MANAGER_SKIP_BTN = {
   [STATUS.SELECT_ANSWER]: "Skip",
   [STATUS.SHOW_RESULT]: null,
   [STATUS.SHOW_RESPONSES]: "Next",
+  [STATUS.SHOW_DISCUSSION]: "Next",
   [STATUS.SHOW_LEADERBOARD]: "Next",
   [STATUS.FINISHED]: null,
   [STATUS.WAIT]: null,

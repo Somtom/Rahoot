@@ -78,6 +78,10 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
         s = io(socketUrl, {
           transports: ["websocket"],
           autoConnect: false,
+          reconnection: true,
+          reconnectionAttempts: 10,
+          reconnectionDelay: 1000,
+          reconnectionDelayMax: 5000,
           auth: {
             clientId,
           },
@@ -112,6 +116,21 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
   const connect = useCallback(() => {
     if (socket && !socket.connected) {
       socket.connect()
+    }
+  }, [socket])
+
+  // Reconnect when page becomes visible (phone unlocks)
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible" && socket && !socket.connected) {
+        console.log("Page visible, reconnecting socket...")
+        socket.connect()
+      }
+    }
+
+    document.addEventListener("visibilitychange", handleVisibilityChange)
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange)
     }
   }, [socket])
 

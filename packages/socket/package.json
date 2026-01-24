@@ -13,12 +13,14 @@
     "@rahoot/common": "workspace:*",
     "@t3-oss/env-core": "^0.13.8",
     "dayjs": "^1.11.19",
+    "express": "^5.2.1",
     "socket.io": "^4.8.1",
     "uuid": "^13.0.0",
     "zod": "^4.1.13"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
+    "@types/express": "^5.0.6",
     "@types/node": "^24.10.4",
     "esbuild": "^0.27.1",
     "eslint": "^9.39.2",

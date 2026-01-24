@@ -12,6 +12,12 @@ export type Answer = {
   points: number
 }
 
+export type DiscussionSlide = {
+  title: string
+  content: string
+  image?: string
+}
+
 export type Quizz = {
   subject: string
   questions: {
@@ -21,6 +27,7 @@ export type Quizz = {
     solution: number
     cooldown: number
     time: number
+    discussionSlide?: DiscussionSlide
   }[]
 }
 

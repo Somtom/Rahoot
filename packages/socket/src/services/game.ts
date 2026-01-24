@@ -430,6 +430,7 @@ class Game {
       correct: question.solution,
       answers: question.answers,
       image: question.image,
+      hasDiscussion: !!question.discussionSlide,
     })
 
     this.leaderboard = sortedPlayers
@@ -524,6 +525,20 @@ class Game {
     })
 
     this.tempOldLeaderboard = null
+  }
+
+  showDiscussion() {
+    const question = this.quizz.questions[this.round.currentQuestion]
+
+    if (!question.discussionSlide) {
+      return
+    }
+
+    this.sendStatus(this.manager.id, STATUS.SHOW_DISCUSSION, {
+      title: question.discussionSlide.title,
+      content: question.discussionSlide.content,
+      image: question.discussionSlide.image,
+    })
   }
 }
 
