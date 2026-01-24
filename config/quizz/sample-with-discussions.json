@@ -30,6 +30,18 @@
         "content": "## Why is Mars red?\n\n- Iron oxide (rust) on its surface gives Mars its red color\n- Mars has the largest volcano in our solar system: Olympus Mons\n\n## Fun Facts\n\n- A day on Mars is about 24.6 hours\n- Mars has two small moons: Phobos and Deimos",
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/800px-OSIRIS_Mars_true_color.jpg"
       }
+    },
+    {
+      "question": "Which are primary colors? (Select all that apply)",
+      "answers": ["Red", "Green", "Blue", "Yellow"],
+      "solution": [0, 2, 3],
+      "multiSelect": true,
+      "cooldown": 5,
+      "time": 30,
+      "discussionSlide": {
+        "title": "Primary Colors",
+        "content": "## Traditional Primary Colors\n\n- **Red, Yellow, Blue** are the traditional primary colors in art\n- These cannot be created by mixing other colors\n\n## Light vs Paint\n\n- In light (RGB): Red, Green, Blue are primary\n- In paint/pigment (RYB): Red, Yellow, Blue are primary"
+      }
     }
   ]
 }

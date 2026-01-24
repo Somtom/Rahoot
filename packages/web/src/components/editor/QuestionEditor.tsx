@@ -30,10 +30,63 @@ const QuestionEditor = ({
 }: Props) => {
   const [showDiscussion, setShowDiscussion] = useState(!!question.discussionSlide)
 
+  const isMultiSelect = question.multiSelect ?? false
+  const solutionArray = Array.isArray(question.solution)
+    ? question.solution
+    : [question.solution]
+
   const handleAnswerChange = (answerIndex: number, value: string) => {
     const newAnswers = [...question.answers]
     newAnswers[answerIndex] = value
     onChange({ ...question, answers: newAnswers })
+  }
+
+  const handleSingleAnswerSelect = (answerIndex: number) => {
+    onChange({ ...question, solution: answerIndex })
+  }
+
+  const handleMultiAnswerToggle = (answerIndex: number) => {
+    const currentSolutions = Array.isArray(question.solution)
+      ? question.solution
+      : [question.solution]
+
+    let newSolutions: number[]
+    if (currentSolutions.includes(answerIndex)) {
+      newSolutions = currentSolutions.filter((s) => s !== answerIndex)
+    } else {
+      newSolutions = [...currentSolutions, answerIndex].sort((a, b) => a - b)
+    }
+
+    // Ensure at least one answer is selected
+    if (newSolutions.length === 0) {
+      newSolutions = [answerIndex]
+    }
+
+    onChange({ ...question, solution: newSolutions })
+  }
+
+  const handleMultiSelectToggle = () => {
+    if (isMultiSelect) {
+      // Switching to single-select: take first selected answer
+      const firstSolution = Array.isArray(question.solution)
+        ? question.solution[0] ?? 0
+        : question.solution
+      onChange({
+        ...question,
+        multiSelect: undefined,
+        solution: firstSolution,
+      })
+    } else {
+      // Switching to multi-select: convert solution to array
+      const solutionAsArray = Array.isArray(question.solution)
+        ? question.solution
+        : [question.solution]
+      onChange({
+        ...question,
+        multiSelect: true,
+        solution: solutionAsArray,
+      })
+    }
   }
 
   const handleDiscussionToggle = () => {
@@ -61,9 +114,16 @@ const QuestionEditor = ({
     <div className="rounded-lg bg-white shadow">
       {/* Question Header */}
       <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
-        <span className="text-lg font-bold text-gray-700">
-          Question {index + 1}
-        </span>
+        <div className="flex items-center gap-3">
+          <span className="text-lg font-bold text-gray-700">
+            Question {index + 1}
+          </span>
+          {isMultiSelect && (
+            <span className="rounded-full bg-yellow-100 px-2 py-1 text-xs font-medium text-yellow-800">
+              Multi-select
+            </span>
+          )}
+        </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => onMove("up")}
@@ -128,21 +188,58 @@ const QuestionEditor = ({
           />
         </div>
 
+        {/* Multi-select Toggle */}
+        <div className="flex items-center gap-3">
+          <button
+            onClick={handleMultiSelectToggle}
+            className={clsx(
+              "relative inline-flex h-6 w-11 items-center rounded-full transition-colors",
+              isMultiSelect ? "bg-yellow-500" : "bg-gray-300"
+            )}
+          >
+            <span
+              className={clsx(
+                "inline-block h-4 w-4 transform rounded-full bg-white transition-transform",
+                isMultiSelect ? "translate-x-6" : "translate-x-1"
+              )}
+            />
+          </button>
+          <span className="text-sm font-medium text-gray-700">
+            Multi-select question
+          </span>
+          {isMultiSelect && (
+            <span className="text-xs text-gray-500">
+              (Players must select all correct answers)
+            </span>
+          )}
+        </div>
+
         {/* Answers */}
         <div>
           <label className="mb-2 block text-sm font-medium text-gray-700">
-            Answers (select the correct one)
+            {isMultiSelect
+              ? "Answers (check all correct answers)"
+              : "Answers (select the correct one)"}
           </label>
           <div className="grid gap-2 md:grid-cols-2">
             {[0, 1, 2, 3].map((answerIndex) => (
               <div key={answerIndex} className="flex items-center gap-2">
-                <input
-                  type="radio"
-                  name={`correct-${index}`}
-                  checked={question.solution === answerIndex}
-                  onChange={() => onChange({ ...question, solution: answerIndex })}
-                  className="h-5 w-5 text-green-600"
-                />
+                {isMultiSelect ? (
+                  <input
+                    type="checkbox"
+                    checked={solutionArray.includes(answerIndex)}
+                    onChange={() => handleMultiAnswerToggle(answerIndex)}
+                    className="h-5 w-5 rounded text-green-600"
+                  />
+                ) : (
+                  <input
+                    type="radio"
+                    name={`correct-${index}`}
+                    checked={question.solution === answerIndex}
+                    onChange={() => handleSingleAnswerSelect(answerIndex)}
+                    className="h-5 w-5 text-green-600"
+                  />
+                )}
                 <input
                   type="text"
                   value={question.answers[answerIndex] || ""}
@@ -150,7 +247,7 @@ const QuestionEditor = ({
                   placeholder={`Answer ${answerIndex + 1}`}
                   className={clsx(
                     "flex-1 rounded-lg border-2 px-3 py-2 focus:outline-none",
-                    question.solution === answerIndex
+                    solutionArray.includes(answerIndex)
                       ? "border-green-500 bg-green-50"
                       : "border-gray-200"
                   )}
@@ -158,6 +255,11 @@ const QuestionEditor = ({
               </div>
             ))}
           </div>
+          {isMultiSelect && solutionArray.length < 2 && (
+            <p className="mt-2 text-sm text-orange-600">
+              Multi-select questions should have at least 2 correct answers
+            </p>
+          )}
         </div>
 
         {/* Time and Cooldown */}

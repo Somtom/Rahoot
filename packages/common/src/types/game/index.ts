@@ -8,7 +8,7 @@ export type Player = {
 
 export type Answer = {
   playerId: string
-  answerId: number
+  answerId: number | number[]
   points: number
 }
 
@@ -24,7 +24,8 @@ export type Quizz = {
     question: string
     image?: string
     answers: string[]
-    solution: number
+    solution: number | number[]
+    multiSelect?: boolean
     cooldown: number
     time: number
     discussionSlide?: DiscussionSlide

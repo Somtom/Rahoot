@@ -363,6 +363,7 @@ class Game {
       image: question.image,
       time: question.time,
       totalPlayer: this.players.length,
+      multiSelect: question.multiSelect,
     })
 
     await this.startCooldown(question.time)
@@ -374,6 +375,24 @@ class Game {
     this.showResults(question)
   }
 
+  validateAnswer(
+    selected: number | number[],
+    solution: number | number[],
+    isMultiSelect?: boolean
+  ): boolean {
+    if (isMultiSelect && Array.isArray(solution)) {
+      // Multi-select: must select ALL correct answers and NO wrong ones
+      if (!Array.isArray(selected)) return false
+      if (selected.length !== solution.length) return false
+      return (
+        selected.every((s) => solution.includes(s)) &&
+        solution.every((c) => selected.includes(c))
+      )
+    }
+    // Single answer
+    return selected === solution
+  }
+
   showResults(question: any) {
     const oldLeaderboard =
       this.leaderboard.length === 0
@@ -382,7 +401,14 @@ class Game {
 
     const totalType = this.round.playersAnswers.reduce(
       (acc: Record<number, number>, { answerId }) => {
-        acc[answerId] = (acc[answerId] || 0) + 1
+        // For multi-select, count each selected answer individually
+        if (Array.isArray(answerId)) {
+          answerId.forEach((id) => {
+            acc[id] = (acc[id] || 0) + 1
+          })
+        } else {
+          acc[answerId] = (acc[answerId] || 0) + 1
+        }
 
         return acc
       },
@@ -396,11 +422,16 @@ class Game {
         )
 
         const isCorrect = playerAnswer
-          ? playerAnswer.answerId === question.solution
+          ? this.validateAnswer(playerAnswer.answerId, question.solution, question.multiSelect)
           : false
 
-        const points =
+        const basePoints =
           playerAnswer && isCorrect ? Math.round(playerAnswer.points) : 0
+
+        // For multi-select, multiply points by number of correct answers
+        const points = question.multiSelect && Array.isArray(question.solution)
+          ? basePoints * question.solution.length
+          : basePoints
 
         player.points += points
 
@@ -438,7 +469,7 @@ class Game {
 
     this.round.playersAnswers = []
   }
-  selectAnswer(socket: Socket, answerId: number) {
+  selectAnswer(socket: Socket, answerId: number | number[]) {
     const player = this.players.find((player) => player.id === socket.id)
     const question = this.quizz.questions[this.round.currentQuestion]
 

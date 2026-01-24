@@ -23,6 +23,13 @@ const Responses = ({
   const [percentages, setPercentages] = useState<Record<string, string>>({})
   const [isMusicPlaying, setIsMusicPlaying] = useState(false)
 
+  const isCorrectAnswer = (answerKey: number): boolean => {
+    if (Array.isArray(correct)) {
+      return correct.includes(answerKey)
+    }
+    return correct === answerKey
+  }
+
   const [sfxResults] = useSound(SFX_RESULTS_SOUND, {
     volume: 0.2,
   })
@@ -88,7 +95,7 @@ const Responses = ({
             <AnswerButton
               key={key}
               className={clsx(ANSWERS_COLORS[key], {
-                "opacity-65": responses && correct !== key,
+                "opacity-65": responses && !isCorrectAnswer(key),
               })}
               icon={ANSWERS_ICONS[key]}
             >

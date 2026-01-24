@@ -81,7 +81,12 @@ const QuizEditor = ({ initialQuiz, isNew = false }: Props) => {
         toast.error(`Question ${i + 1} needs at least 2 answers`)
         return
       }
-      if (!q.answers[q.solution]?.trim()) {
+      // Validate correct answers exist
+      const solutionIndices = Array.isArray(q.solution) ? q.solution : [q.solution]
+      const hasValidCorrectAnswer = solutionIndices.every(
+        (idx) => q.answers[idx]?.trim()
+      )
+      if (!hasValidCorrectAnswer) {
         toast.error(`Question ${i + 1} has no correct answer selected`)
         return
       }
@@ -91,13 +96,26 @@ const QuizEditor = ({ initialQuiz, isNew = false }: Props) => {
     try {
       const quiz: Quizz = {
         subject,
-        questions: questions.map((q) => ({
-          ...q,
-          // Filter out empty answers
-          answers: q.answers.filter((a) => a.trim()),
-          // Adjust solution index if needed
-          solution: Math.min(q.solution, q.answers.filter((a) => a.trim()).length - 1),
-        })),
+        questions: questions.map((q) => {
+          const filteredAnswers = q.answers.filter((a) => a.trim())
+          const maxIndex = filteredAnswers.length - 1
+
+          // Adjust solution indices if needed after filtering empty answers
+          let adjustedSolution: number | number[]
+          if (Array.isArray(q.solution)) {
+            adjustedSolution = q.solution
+              .filter((idx) => q.answers[idx]?.trim())
+              .map((idx) => Math.min(idx, maxIndex))
+          } else {
+            adjustedSolution = Math.min(q.solution, maxIndex)
+          }
+
+          return {
+            ...q,
+            answers: filteredAnswers,
+            solution: adjustedSolution,
+          }
+        }),
       }
 
       const url = isNew
