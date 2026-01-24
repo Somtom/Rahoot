@@ -1,7 +1,7 @@
 import { Server } from "@rahoot/common/types/game/socket"
 import { inviteCodeValidator } from "@rahoot/common/validators/auth"
 import env from "@rahoot/socket/env"
-import Config from "@rahoot/socket/services/config"
+import Config, { getConfigPath } from "@rahoot/socket/services/config"
 import Game from "@rahoot/socket/services/game"
 import Registry from "@rahoot/socket/services/registry"
 import { withGame } from "@rahoot/socket/utils/game"
@@ -23,6 +23,9 @@ app.use((req, res, next) => {
   }
   next()
 })
+
+// Serve static images from config/images folder
+app.use("/images", express.static(getConfigPath("images")))
 
 // Auth middleware - checks manager password
 const authMiddleware = (
@@ -118,6 +121,7 @@ const port = 3001
 
 console.log(`Socket server running on port ${port}`)
 console.log(`REST API available at http://localhost:${port}/api/quizzes`)
+console.log(`Static images served from ${getConfigPath("images")}`)
 httpServer.listen(Number(port))
 
 io.on("connection", (socket) => {

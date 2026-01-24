@@ -5,10 +5,12 @@ import { v4 as uuid } from "uuid"
 
 const inContainerPath = process.env.CONFIG_PATH
 
-const getPath = (path: string = "") =>
+export const getConfigPath = (path: string = "") =>
   inContainerPath
     ? resolve(inContainerPath, path)
     : resolve(process.cwd(), "../../config", path)
+
+const getPath = getConfigPath
 
 class Config {
   static init() {
@@ -32,6 +34,12 @@ class Config {
           2
         )
       )
+    }
+
+    const isImagesExists = fs.existsSync(getPath("images"))
+
+    if (!isImagesExists) {
+      fs.mkdirSync(getPath("images"))
     }
 
     const isQuizzExists = fs.existsSync(getPath("quizz"))
