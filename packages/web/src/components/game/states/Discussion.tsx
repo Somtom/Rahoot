@@ -1,9 +1,9 @@
 "use client"
 
-import { ManagerStatusDataMap } from "@rahoot/common/types/game/status"
+import { DiscussionSlide } from "@rahoot/common/types/game"
 
 type Props = {
-  data: ManagerStatusDataMap["SHOW_DISCUSSION"]
+  data: DiscussionSlide
 }
 
 // Parse inline formatting (bold, italic)
@@ -103,11 +103,11 @@ const Discussion = ({ data: { title, content, image } }: Props) => {
         </h2>
 
         {image && (
-          <div className="w-full max-w-2xl overflow-hidden rounded-lg">
+          <div className="flex w-full max-w-2xl justify-center">
             <img
               src={image}
               alt={title}
-              className="h-auto w-full object-contain"
+              className="h-auto max-h-[40vh] w-auto max-w-full rounded-lg object-contain"
             />
           </div>
         )}

@@ -2,6 +2,7 @@
 
 import { useSound } from "@rahoot/web/stores/sound"
 import useLibSound from "use-sound"
+import { useCallback } from "react"
 
 type UseSoundOptions = Parameters<typeof useLibSound>[1]
 
@@ -12,11 +13,11 @@ export const useSoundEffect = (src: string, options?: UseSoundOptions) => {
     volume: soundEnabled ? (options?.volume ?? 1) : 0,
   })
 
-  const wrappedPlay = () => {
+  const wrappedPlay = useCallback(() => {
     if (soundEnabled) {
       play()
     }
-  }
+  }, [soundEnabled, play])
 
   return [wrappedPlay, exposedData] as const
 }

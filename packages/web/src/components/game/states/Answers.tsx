@@ -39,6 +39,7 @@ const Answers = ({
   const [playMusic, { stop: stopMusic }] = useSoundEffect(SFX_ANSWERS_MUSIC, {
     volume: 0.2,
     interrupt: true,
+    // @ts-expect-error - loop is a valid Howler option but not in use-sound types
     loop: true,
   })
 

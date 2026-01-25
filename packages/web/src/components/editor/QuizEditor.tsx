@@ -1,8 +1,9 @@
 "use client"
 
-import { DiscussionSlide, Quizz } from "@rahoot/common/types/game"
+import { Quizz } from "@rahoot/common/types/game"
 import Button from "@rahoot/web/components/Button"
 import QuestionEditor from "@rahoot/web/components/editor/QuestionEditor"
+import QuizPreviewModal from "@rahoot/web/components/preview/QuizPreviewModal"
 import { useEditor } from "@rahoot/web/stores/editor"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
@@ -27,6 +28,7 @@ const QuizEditor = ({ initialQuiz, isNew = false }: Props) => {
   const { password, apiUrl } = useEditor()
   const router = useRouter()
   const [saving, setSaving] = useState(false)
+  const [showPreview, setShowPreview] = useState(false)
 
   const [subject, setSubject] = useState(initialQuiz?.subject || "")
   const [questions, setQuestions] = useState<Question[]>(
@@ -186,6 +188,13 @@ const QuizEditor = ({ initialQuiz, isNew = false }: Props) => {
       {/* Save Button */}
       <div className="flex justify-end gap-4">
         <Button
+          className="bg-purple-600 hover:bg-purple-700"
+          onClick={() => setShowPreview(true)}
+          disabled={questions.length === 0 || !questions[0].question}
+        >
+          Preview
+        </Button>
+        <Button
           className="bg-gray-500 hover:bg-gray-600"
           onClick={() => router.push("/editor")}
         >
@@ -199,6 +208,13 @@ const QuizEditor = ({ initialQuiz, isNew = false }: Props) => {
           {saving ? "Saving..." : isNew ? "Create Quiz" : "Save Changes"}
         </Button>
       </div>
+
+      {showPreview && (
+        <QuizPreviewModal
+          quiz={{ subject: subject || "Untitled Quiz", questions }}
+          onClose={() => setShowPreview(false)}
+        />
+      )}
     </div>
   )
 }

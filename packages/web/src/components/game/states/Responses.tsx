@@ -36,6 +36,7 @@ const Responses = ({
 
   const [playMusic, { stop: stopMusic }] = useSoundEffect(SFX_ANSWERS_MUSIC, {
     volume: 0.2,
+    // @ts-expect-error - onplay/onend are valid Howler options but not in use-sound types
     onplay: () => {
       setIsMusicPlaying(true)
     },

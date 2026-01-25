@@ -3,17 +3,17 @@
 import { QuizzWithId } from "@rahoot/common/types/game"
 import Button from "@rahoot/web/components/Button"
 import Loader from "@rahoot/web/components/Loader"
+import QuizPreviewModal from "@rahoot/web/components/preview/QuizPreviewModal"
 import { useEditor } from "@rahoot/web/stores/editor"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import toast from "react-hot-toast"
 
 const EditorPage = () => {
   const { password, apiUrl } = useEditor()
-  const router = useRouter()
   const [quizzes, setQuizzes] = useState<QuizzWithId[]>([])
   const [loading, setLoading] = useState(true)
+  const [previewQuiz, setPreviewQuiz] = useState<QuizzWithId | null>(null)
 
   useEffect(() => {
     if (!apiUrl) return
@@ -94,6 +94,13 @@ const EditorPage = () => {
                 {quiz.questions.length} question{quiz.questions.length !== 1 && "s"}
               </p>
               <div className="flex gap-2">
+                <Button
+                  className="bg-purple-600 hover:bg-purple-700"
+                  onClick={() => setPreviewQuiz(quiz)}
+                  title="Preview quiz"
+                >
+                  Preview
+                </Button>
                 <Link href={`/editor/${quiz.id}`} className="flex-1">
                   <Button className="w-full bg-blue-600 hover:bg-blue-700">
                     Edit
@@ -109,6 +116,13 @@ const EditorPage = () => {
             </div>
           ))}
         </div>
+      )}
+
+      {previewQuiz && (
+        <QuizPreviewModal
+          quiz={previewQuiz}
+          onClose={() => setPreviewQuiz(null)}
+        />
       )}
     </div>
   )
