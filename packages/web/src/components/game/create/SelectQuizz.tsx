@@ -1,6 +1,7 @@
 import { QuizzWithId } from "@rahoot/common/types/game"
 import Button from "@rahoot/web/components/Button"
 import clsx from "clsx"
+import Link from "next/link"
 import { useState } from "react"
 import toast from "react-hot-toast"
 
@@ -57,6 +58,12 @@ const SelectQuizz = ({ quizzList, onSelect }: Props) => {
         </div>
       </div>
       <Button onClick={handleSubmit}>Submit</Button>
+      <Link
+        href="/editor"
+        className="text-center text-sm text-gray-500 hover:text-gray-700 hover:underline"
+      >
+        Edit Quizzes
+      </Link>
     </div>
   )
 }

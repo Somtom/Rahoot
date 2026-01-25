@@ -34,7 +34,8 @@ const MenuButton = ({
 const DiscussionEditor = ({ discussion, onChange }: Props) => {
   const editor = useEditor({
     extensions: [StarterKit],
-    content: discussion.content,
+    content: simpleMarkdownToHtml(discussion.content),
+    immediatelyRender: false,
     editorProps: {
       attributes: {
         class: "prose prose-sm max-w-none focus:outline-none min-h-[150px] px-4 py-3",
@@ -124,6 +125,76 @@ const DiscussionEditor = ({ discussion, onChange }: Props) => {
       </div>
     </div>
   )
+}
+
+// Helper to convert simple markdown to HTML for TipTap
+function simpleMarkdownToHtml(markdown: string): string {
+  if (!markdown) return ""
+
+  const lines = markdown.split("\n")
+  const result: string[] = []
+  let inList = false
+
+  for (const line of lines) {
+    const trimmed = line.trim()
+
+    if (!trimmed) {
+      if (inList) {
+        result.push("</ul>")
+        inList = false
+      }
+      continue
+    }
+
+    // Headings
+    if (trimmed.startsWith("## ")) {
+      if (inList) {
+        result.push("</ul>")
+        inList = false
+      }
+      const text = processInlineFormatting(trimmed.slice(3))
+      result.push(`<h2>${text}</h2>`)
+    }
+    else if (trimmed.startsWith("### ")) {
+      if (inList) {
+        result.push("</ul>")
+        inList = false
+      }
+      const text = processInlineFormatting(trimmed.slice(4))
+      result.push(`<h3>${text}</h3>`)
+    }
+    // List items
+    else if (trimmed.startsWith("- ")) {
+      if (!inList) {
+        result.push("<ul>")
+        inList = true
+      }
+      const text = processInlineFormatting(trimmed.slice(2))
+      result.push(`<li><p>${text}</p></li>`)
+    }
+    // Regular paragraph
+    else {
+      if (inList) {
+        result.push("</ul>")
+        inList = false
+      }
+      const text = processInlineFormatting(trimmed)
+      result.push(`<p>${text}</p>`)
+    }
+  }
+
+  if (inList) {
+    result.push("</ul>")
+  }
+
+  return result.join("")
+}
+
+// Process bold and italic
+function processInlineFormatting(text: string): string {
+  return text
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.+?)\*/g, "<em>$1</em>")
 }
 
 // Helper to convert TipTap HTML to simple markdown-like format
