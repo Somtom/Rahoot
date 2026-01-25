@@ -38,7 +38,7 @@ const DiscussionEditor = ({ discussion, onChange }: Props) => {
     immediatelyRender: false,
     editorProps: {
       attributes: {
-        class: "prose prose-sm max-w-none focus:outline-none min-h-[150px] px-4 py-3",
+        class: "focus:outline-none",
       },
     },
     onUpdate: ({ editor }) => {
@@ -116,8 +116,44 @@ const DiscussionEditor = ({ discussion, onChange }: Props) => {
             </MenuButton>
           </div>
         )}
-        <div className="overflow-hidden rounded-lg border border-gray-300 bg-white">
+        <div className="tiptap-editor overflow-hidden rounded-lg border border-gray-300 bg-white">
           <EditorContent editor={editor} />
+          <style jsx global>{`
+            .tiptap-editor .ProseMirror {
+              min-height: 150px;
+              padding: 0.75rem 1rem;
+              outline: none;
+            }
+            .tiptap-editor .ProseMirror ul {
+              list-style-type: disc;
+              padding-left: 1.5rem;
+              margin: 0.5rem 0;
+            }
+            .tiptap-editor .ProseMirror ol {
+              list-style-type: decimal;
+              padding-left: 1.5rem;
+              margin: 0.5rem 0;
+            }
+            .tiptap-editor .ProseMirror li {
+              margin: 0.25rem 0;
+            }
+            .tiptap-editor .ProseMirror li p {
+              margin: 0;
+            }
+            .tiptap-editor .ProseMirror h2 {
+              font-size: 1.25rem;
+              font-weight: 700;
+              margin: 0.75rem 0 0.5rem;
+            }
+            .tiptap-editor .ProseMirror h3 {
+              font-size: 1.1rem;
+              font-weight: 600;
+              margin: 0.5rem 0 0.25rem;
+            }
+            .tiptap-editor .ProseMirror p {
+              margin: 0.25rem 0;
+            }
+          `}</style>
         </div>
         <p className="mt-1 text-xs text-gray-500">
           Use the toolbar or type directly. Content will be displayed on the discussion slide.
