@@ -1,0 +1,205 @@
+{
+  "subject": "UVV Schulung 2025 - FFW Günzenhausen",
+  "questions": [
+    {
+      "question": "Du bekommst einen Alarm aufs Handy. Wann beginnt der Versicherungsschutz?",
+      "answers": [
+        "Sobald ich im Auto sitze",
+        "Sobald ich aus dem Wohnhaus gehe",
+        "Mit der Alarmierung",
+        "Am Feuerwehrhaus"
+      ],
+      "solution": 2,
+      "cooldown": 5,
+      "time": 20
+    },
+    {
+      "question": "THL-Einsatz: Verkehrsunfall mit eingeklemmter Person. Du hast deine Einsatzjacke und -hose an. Was gehört noch zum Eigenschutz?",
+      "answers": [
+        "Helm mit Visier",
+        "Bierwärmer",
+        "Einmalhandschuhe unter THL Handschuhe",
+        "Warnweste"
+      ],
+      "solution": [
+        0,
+        2
+      ],
+      "multiSelect": true,
+      "cooldown": 5,
+      "time": 25,
+      "discussionSlide": {
+        "title": "Alarmierung und Einsatzfahrt",
+        "content": "**Alarmierung**​\n- Private PKW haben kein Blaulicht und kein Sondersignal – Vorsicht ist geboten ​\n- \"Feuerwehr im Einsatz\" Schild schwer zu erkennen​\n​\n**Eigenschutz**​\n- Einmalhandschuhe sind im Mannschaftraum​\n- Tipp: Gleich bei Anfahrt anziehen​"
+      }
+    },
+    {
+      "question": "Wann steigen wir aus?",
+      "answers": [
+        "Sofort - jede Sekunde zählt",
+        "Sobald das Fahrzeug steht",
+        "Wenn der Gruppenführer das Kommando gibt",
+        "Wenn man sieht, dass alles sicher ist"
+      ],
+      "solution": 2,
+      "cooldown": 5,
+      "time": 20
+    },
+    {
+      "question": "Wie steigen wir richtig aus?",
+      "answers": [
+        "Rückwärts mit Blick zum Fahrzeug",
+        "Schnell vorwärts rausspringen",
+        "Seitwärts, um Verkehr zu sehen",
+        "Vorwärts, aber langsam und vorsichtig"
+      ],
+      "solution": 0,
+      "cooldown": 5,
+      "time": 20,
+      "discussionSlide": {
+        "title": "Einsatzort",
+        "content": "- GF erkundet zuerst - Lagebeurteilung - Gefahren erkennen​\n- Keine Einzelaktionen ohne Befehl​\n​\n**\"Vorwärts nimmer - Rückwärts immer!\"**​\n- 57 Unfälle 2022 allein beim Ausstieg aus dem Einsatzfahrzeug"
+      }
+    },
+    {
+      "question": "Beim Aufstellen einer Steckleiter: Welchen Anstellwinkel sollte man anstreben?",
+      "answers": [
+        "Etwa 45°",
+        "Etwa 65-75°",
+        "So steil wie möglich",
+        "Egal, Hauptsache sie steht"
+      ],
+      "solution": 1,
+      "cooldown": 5,
+      "time": 20
+    },
+    {
+      "question": "Wie weit muss eine Leiter oben überstehen?",
+      "answers": [
+        "1m (3 Sprossen)",
+        "30 cm (1 Sprosse)",
+        "Kein Überstand notwendig",
+        "2m (6 Sprossen)"
+      ],
+      "solution": 0,
+      "cooldown": 5,
+      "time": 20,
+      "discussionSlide": {
+        "title": "Leitern",
+        "content": "Richtig abladen​\n​\nRichtig aufstellen​\n- FwDV 10: Anstellwinkel 65-75°​\n- 1m Überstand (3 Sprossen)​\n- Untergrund​\n​\nRichtig betrieben​\n- Leiter steigen​",
+        "image": "https://ff-kersbach.de/wp-content/uploads/2021/12/Anstellwinkel_Leiter.png"
+      }
+    },
+    {
+      "question": "Nach einem Sturm liegt ein Baum auf der Straße. Wer darf die Motorsäge führen?",
+      "answers": [
+        "Jeder, der es sich zutraut",
+        "Nur, wer die Ausbildung hat und regelmäßig übt",
+        "Leute mit eigenem Wald, falls niemand mit Ausbildung vor Ort ist",
+        "Jeder mit MTA"
+      ],
+      "solution": 1,
+      "cooldown": 5,
+      "time": 20
+    },
+    {
+      "question": "Wie wird die Motorsäge richtig abgelegt, wenn sie gerade nicht benutzt wird?",
+      "answers": [
+        "Flach auf die Seite gelegt",
+        "Normal auf den Boden gestellt - Motor aus",
+        "Normal auf den Boden gestellt",
+        "An den Feuerwehrgurt gehängt"
+      ],
+      "solution": 0,
+      "cooldown": 5,
+      "time": 20
+    },
+    {
+      "question": "Welche PSA ist bei der Motorsägenarbeit Pflicht?",
+      "answers": [
+        "Helm mit Gesichtsschutz, Gehörschutz, Schnittschutz, Handschuhe",
+        "Normale Feuerwehrkleidung reicht aus",
+        "Nur Schnittschutzhose und Handschuhe",
+        "Feuerwehrhelm und Einsatzjacke"
+      ],
+      "solution": 0,
+      "cooldown": 5,
+      "time": 20,
+      "discussionSlide": {
+        "title": "Arbeiten an der Einsatzstelle​",
+        "content": "- Ausbildung zum Motorsägenführer + regelmäßige Fortbildung​\n- Vollständige Schutzkleidung​Schnittschutzhose​\n- Helm mit Gehörschutz​\n- WICHTIG: Einsatzkleidung ist NICHT geeignet!​Ergonomisch ungünstig bei schwerer körperlicher Arbeit​Harzablagerungen gefährlich für AGT​",
+        "image": "https://www.kuebler.eu/media/1d/93/02/1680773016/KUEBLER_FOREST_Schnittschutz.webp?ts=1680773016"
+      }
+    },
+    {
+      "question": "Was stimmt beim Arbeiten mit dem Mehrzweckzug?",
+      "answers": [
+        "Sicherheitsabstand: 1,5-fache Seillänge",
+        "Last kann wegrutschen",
+        "Immer ruckartig anziehen",
+        "Ein Visier wird nicht benötigt"
+      ],
+      "solution": [
+        0,
+        1
+      ],
+      "multiSelect": true,
+      "cooldown": 5,
+      "time": 25
+    },
+    {
+      "question": "Welche Sicherheitsabstände sind beim Löschen von elektrischen Anlagen notwendig? Welche Aussagen stimmen?",
+      "answers": [
+        "Niederspannung: 5m Sprühstrahl, 1m Vollstrahl",
+        "Hochspannung: 10m Sprühstrahl, 5m Vollstrahl",
+        "Niederspannung: 1m Sprühstrahl, 5m Vollstrahl",
+        "Hochspannung: 5m Sprühstrahl, 10m Vollstrahl"
+      ],
+      "solution": [
+        2,
+        3
+      ],
+      "multiSelect": true,
+      "cooldown": 5,
+      "time": 30,
+      "discussionSlide": {
+        "title": "Elektrische Gefahren - Spannung​",
+        "content": "5 Sicherheitsregeln\n- Freischalten\n- Gegen Wiedereinschalten schützen\n- Spannungsfreiheit feststellen\n- Erden und Kurzschließen\n- Benachbarte, unter Spannung stehende Teile abdecken oder abschranken",
+        "image": "https://www.feuerwehrmagazin.de/app/uploads/2021/01/PV_Sicherheitsabstaende_Merkregel.jpg"
+      }
+    },
+    {
+      "question": "Was wenn doch mal etwas passiert? Was trifft zu?",
+      "answers": [
+        "Meldung an Kommandant / Führungskraft",
+        "Kommandant muss bei Gemeinde melden",
+        "Eine Unfallmeldung muss ausgefüllt werden",
+        "Eine Woche nach dem Unfall zum Arzt gehen"
+      ],
+      "solution": [
+        0,
+        1,
+        2
+      ],
+      "multiSelect": true,
+      "cooldown": 5,
+      "time": 25
+    },
+    {
+      "question": "Was ist NICHT durch die Kommunale Unfallversicherung Bayern (KUVB) versichert?",
+      "answers": [
+        "Einsätze",
+        "Übungs- und Ausbildungsdienst",
+        "Tag der offenen Tür",
+        "Sommerfest"
+      ],
+      "solution": 3,
+      "cooldown": 5,
+      "time": 20,
+      "discussionSlide": {
+        "title": "Versicherungsschutz ​",
+        "content": "Wer ist versichert?​\n- Aktive Mitglieder + Angehörige Jugendfeuerwehr​\n- Teilnehmer Ausbildungsveranstaltung​\n- Personen, die der Feuerwehr beim Einsatz helfen (auch herangezogene)​\n​\nWas ist versichert?​\n- Einsätze​\n- Übungen, Ausbildung, Arbeitsdienst​\n- Veranstaltung der öffentlichen Einrichtung \"Feuerwehr\" (z.B. Öffentlichkeitsarbeit)​\n- Vom Kommandanten angeordnete Veranstaltungen​"
+      }
+    }
+  ]
+}

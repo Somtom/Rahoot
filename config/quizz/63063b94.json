@@ -1,0 +1,118 @@
+{
+  "subject": "Atemschutz",
+  "questions": [
+    {
+      "question": "Was muss ein AGT (neben G26) mindestens einmal im Jahr machen, um Atemschutz tragen zu dürfen? ​",
+      "answers": [
+        "Nur Belastungsstrecke",
+        "Belastungsstrecke + Einsatz oder Übung",
+        "Nur Einsatz oder Übung",
+        "Belastungsstrecke + Einsatz oder Übung + Unterweisung"
+      ],
+      "solution": 3,
+      "cooldown": 5,
+      "time": 20,
+      "discussionSlide": {
+        "title": "AGT-Einsatzbereitschaft",
+        "content": "- Gültige Eignungsuntersuchung (G26.3)\n- Grundausbildung AGT abgeschlossen\n- Jährliche Fortbildung:Belastungsübung (Atemschutzstrecke)\n- Unterweisung (wie heute!)\n- Einsatzübung (oder Einsatz) unter AS"
+      }
+    },
+    {
+      "question": "Wie viel Flaschendruck muss die Flasche haben, damit man in den Einsatz gehen darf?",
+      "answers": [
+        "mind. 90% (z.B. 270 bar bei 300 bar Flasche)",
+        "300 bar",
+        "260 bar",
+        "mind. 100 bar"
+      ],
+      "solution": 0,
+      "cooldown": 5,
+      "time": 20
+    },
+    {
+      "question": "Beim Hinweg zur Einsatzstelle hat der Druck um 60 bar abgenommen (Start: 290 bar). Wann muss der Rückweg angetreten werden?",
+      "answers": [
+        "Beim Auslösen der Restrduckwarneinrichtung (50 bar)",
+        "Bei 120 bar",
+        "Bei 80 bar",
+        "bei 155 bar"
+      ],
+      "solution": 1,
+      "cooldown": 5,
+      "time": 20
+    },
+    {
+      "question": "Wie stellt sich der Sicherungstrupp am Verteiler bereit?",
+      "answers": [
+        "PA angezogen, Maske umhänged",
+        "PA angezogen, Maske auf, Kurzprüfung gemacht",
+        "PA angeschlossen",
+        "PA angezogen, Kurzprüfung gemacht, Maske umhängend"
+      ],
+      "solution": 1,
+      "cooldown": 5,
+      "time": 20,
+      "discussionSlide": {
+        "title": "Sicherungstrupp",
+        "content": "*Der Sicherheitstrupp muss jederzeit in der Lage sein, unverzüglich (das heißt ohne zeitraubende vorbereitende Tätigkeiten) zur Rettung vorzugehen*\n\n**Das bedeutet:**\n- PA angelegt\n- **Maske aufgesetzt**\n- Kurzprüfung durchgeführt\n- Rettungsgerät (z.B. Rettungstuch, Bandschlinge) dabei\n- Kenntnis über Einsatzort und -lage (Funk mithören)",
+        "image": "https://www.ffw-egestorf.de/images/Bilder/02_Unsere_Wehr/04_Die_Technik/20160904_Ausruestung/20161010_Atemschutz/PA-Trupp2.jpg"
+      }
+    },
+    {
+      "question": "Wann dürfen wir ohne Sicherungstrupp in eine brennende Wohnung?",
+      "answers": [
+        "Niemals",
+        "In Einzelfällen, wenn Menschenleben in Gefahr",
+        "Immer, Sicherungstrupp ist optional",
+        "Wenn genug andere Feuerwehrleute da sind"
+      ],
+      "solution": 1,
+      "cooldown": 5,
+      "time": 20,
+      "discussionSlide": {
+        "title": "Verzicht auf Sicherungstrupp",
+        "content": "**Wichtige Punkte zum Sicherheitstrupp/Verzicht (FwDV 7):**\n- **Grundsatz:** Der Sicherheitstrupp ist ein Muss für das letzte Rettungsnetz.\n- **Ausnahmen:** Wenn eine Gefährdung der Atemschutztrupps weitestgehend auszuschließen ist (oder nach guter Abwägung, wenn Menschenleben in Gefahr)Anfahrende Kräfte\n- **Beispiele für möglichen Verzicht:** Brandeinsätze im Freien (z. B. Kleinfeuer, Mülltonnenbrand, Pkw-Brand)."
+      }
+    },
+    {
+      "question": "Im Einsatz löst deine Restdruckwarneinrichtung aus. Was ist der erste Schritt?",
+      "answers": [
+        "MAYDAY absetzen",
+        "Sofort zum Ausgang rennen",
+        "Reflexgriff zum Flaschenventil",
+        "Dem Trupppartner mitteilen"
+      ],
+      "solution": 2,
+      "cooldown": 5,
+      "time": 20,
+      "discussionSlide": {
+        "title": "",
+        "content": "- **Reflexgriff zum Ventil** (ist es offen? aufgedreht?)\n- Trupppartner informieren\n- Einheitsführer per Funk melden\n- Rückweg antreten\n**Warum Reflexgriff?** → In Stresssituationen kann das Ventil unbeabsichtigt zugedreht worden sein → Erst sicherstellen dass wirklich Luftmangel vorliegt!"
+      }
+    },
+    {
+      "question": "Ihr geht ohne Schlauchleitung vor. Was sichert den Rückweg?",
+      "answers": [
+        "Ohne Schlauchleitung ist nicht erlaubt",
+        "Funkverbindung",
+        "Wärmebildkamera",
+        "Feuerwehrleine"
+      ],
+      "solution": 3,
+      "cooldown": 5,
+      "time": 20
+    },
+    {
+      "question": "Der Trupp ist verunfallt und muss MAYDAY absetzen. Welche Elemente gehören laut FwDV 7 dazu?",
+      "answers": [
+        "MAYDAY, Funkrufname, Standort, Lage",
+        "MAYDAY, Funkrufname, Standort, Lage, Gesprächsabschluss \"MAYDAY – kommen!",
+        " MAYDAY, Anzahl Personen, Luftvorrat, Position",
+        "MAYDAY, Atemluftvorrat, Standort, Verletzungen"
+      ],
+      "solution": 1,
+      "cooldown": 5,
+      "time": 20
+    }
+  ]
+}
