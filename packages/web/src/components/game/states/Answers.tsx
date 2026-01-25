@@ -4,6 +4,7 @@ import { CommonStatusDataMap } from "@rahoot/common/types/game/status"
 import AnswerButton from "@rahoot/web/components/AnswerButton"
 import Button from "@rahoot/web/components/Button"
 import { useEvent, useSocket } from "@rahoot/web/contexts/socketProvider"
+import { useSoundEffect } from "@rahoot/web/hooks/useSoundEffect"
 import { usePlayerStore } from "@rahoot/web/stores/player"
 import {
   ANSWERS_COLORS,
@@ -14,7 +15,6 @@ import {
 import clsx from "clsx"
 import { useParams } from "next/navigation"
 import { useEffect, useState } from "react"
-import useSound from "use-sound"
 
 type Props = {
   data: CommonStatusDataMap["SELECT_ANSWER"]
@@ -32,11 +32,11 @@ const Answers = ({
   const [selectedAnswers, setSelectedAnswers] = useState<number[]>([])
   const [hasSubmitted, setHasSubmitted] = useState(false)
 
-  const [sfxPop] = useSound(SFX_ANSWERS_SOUND, {
+  const [sfxPop] = useSoundEffect(SFX_ANSWERS_SOUND, {
     volume: 0.1,
   })
 
-  const [playMusic, { stop: stopMusic }] = useSound(SFX_ANSWERS_MUSIC, {
+  const [playMusic, { stop: stopMusic }] = useSoundEffect(SFX_ANSWERS_MUSIC, {
     volume: 0.2,
     interrupt: true,
     loop: true,

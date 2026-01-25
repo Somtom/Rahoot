@@ -1,16 +1,16 @@
 "use client"
 
 import { CommonStatusDataMap } from "@rahoot/common/types/game/status"
+import { useSoundEffect } from "@rahoot/web/hooks/useSoundEffect"
 import { SFX_SHOW_SOUND } from "@rahoot/web/utils/constants"
 import { useEffect } from "react"
-import useSound from "use-sound"
 
 type Props = {
   data: CommonStatusDataMap["SHOW_QUESTION"]
 }
 
 const Question = ({ data: { question, image, cooldown } }: Props) => {
-  const [sfxShow] = useSound(SFX_SHOW_SOUND, { volume: 0.5 })
+  const [sfxShow] = useSoundEffect(SFX_SHOW_SOUND, { volume: 0.5 })
 
   useEffect(() => {
     sfxShow()

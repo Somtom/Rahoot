@@ -3,10 +3,10 @@
 import { CommonStatusDataMap } from "@rahoot/common/types/game/status"
 import CricleCheck from "@rahoot/web/components/icons/CricleCheck"
 import CricleXmark from "@rahoot/web/components/icons/CricleXmark"
+import { useSoundEffect } from "@rahoot/web/hooks/useSoundEffect"
 import { usePlayerStore } from "@rahoot/web/stores/player"
 import { SFX_RESULTS_SOUND } from "@rahoot/web/utils/constants"
 import { useEffect } from "react"
-import useSound from "use-sound"
 
 type Props = {
   data: CommonStatusDataMap["SHOW_RESULT"]
@@ -17,7 +17,7 @@ const Result = ({
 }: Props) => {
   const player = usePlayerStore()
 
-  const [sfxResults] = useSound(SFX_RESULTS_SOUND, {
+  const [sfxResults] = useSoundEffect(SFX_RESULTS_SOUND, {
     volume: 0.2,
   })
 

@@ -2,6 +2,7 @@
 
 import { ManagerStatusDataMap } from "@rahoot/common/types/game/status"
 import useScreenSize from "@rahoot/web/hooks/useScreenSize"
+import { useSoundEffect } from "@rahoot/web/hooks/useSoundEffect"
 import {
   SFX_PODIUM_FIRST,
   SFX_PODIUM_SECOND,
@@ -11,7 +12,6 @@ import {
 import clsx from "clsx"
 import { useEffect, useState } from "react"
 import ReactConfetti from "react-confetti"
-import useSound from "use-sound"
 
 type Props = {
   data: ManagerStatusDataMap["FINISHED"]
@@ -22,19 +22,19 @@ const Podium = ({ data: { subject, top } }: Props) => {
 
   const { width, height } = useScreenSize()
 
-  const [sfxtThree] = useSound(SFX_PODIUM_THREE, {
+  const [sfxtThree] = useSoundEffect(SFX_PODIUM_THREE, {
     volume: 0.2,
   })
 
-  const [sfxSecond] = useSound(SFX_PODIUM_SECOND, {
+  const [sfxSecond] = useSoundEffect(SFX_PODIUM_SECOND, {
     volume: 0.2,
   })
 
-  const [sfxRool, { stop: sfxRoolStop }] = useSound(SFX_SNEAR_ROOL, {
+  const [sfxRool, { stop: sfxRoolStop }] = useSoundEffect(SFX_SNEAR_ROOL, {
     volume: 0.2,
   })
 
-  const [sfxFirst] = useSound(SFX_PODIUM_FIRST, {
+  const [sfxFirst] = useSoundEffect(SFX_PODIUM_FIRST, {
     volume: 0.2,
   })
 

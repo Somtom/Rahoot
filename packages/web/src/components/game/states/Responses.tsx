@@ -2,6 +2,7 @@
 
 import { ManagerStatusDataMap } from "@rahoot/common/types/game/status"
 import AnswerButton from "@rahoot/web/components/AnswerButton"
+import { useSoundEffect } from "@rahoot/web/hooks/useSoundEffect"
 import {
   ANSWERS_COLORS,
   ANSWERS_ICONS,
@@ -11,7 +12,6 @@ import {
 import { calculatePercentages } from "@rahoot/web/utils/score"
 import clsx from "clsx"
 import { useEffect, useState } from "react"
-import useSound from "use-sound"
 
 type Props = {
   data: ManagerStatusDataMap["SHOW_RESPONSES"]
@@ -30,11 +30,11 @@ const Responses = ({
     return correct === answerKey
   }
 
-  const [sfxResults] = useSound(SFX_RESULTS_SOUND, {
+  const [sfxResults] = useSoundEffect(SFX_RESULTS_SOUND, {
     volume: 0.2,
   })
 
-  const [playMusic, { stop: stopMusic }] = useSound(SFX_ANSWERS_MUSIC, {
+  const [playMusic, { stop: stopMusic }] = useSoundEffect(SFX_ANSWERS_MUSIC, {
     volume: 0.2,
     onplay: () => {
       setIsMusicPlaying(true)

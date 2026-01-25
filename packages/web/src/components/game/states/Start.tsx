@@ -2,10 +2,10 @@
 
 import { CommonStatusDataMap } from "@rahoot/common/types/game/status"
 import { useEvent } from "@rahoot/web/contexts/socketProvider"
+import { useSoundEffect } from "@rahoot/web/hooks/useSoundEffect"
 import { SFX_BOUMP_SOUND } from "@rahoot/web/utils/constants"
 import clsx from "clsx"
 import { useState } from "react"
-import useSound from "use-sound"
 
 type Props = {
   data: CommonStatusDataMap["SHOW_START"]
@@ -15,7 +15,7 @@ const Start = ({ data: { time, subject } }: Props) => {
   const [showTitle, setShowTitle] = useState(true)
   const [cooldown, setCooldown] = useState(time)
 
-  const [sfxBoump] = useSound(SFX_BOUMP_SOUND, {
+  const [sfxBoump] = useSoundEffect(SFX_BOUMP_SOUND, {
     volume: 0.2,
   })
 
