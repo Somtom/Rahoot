@@ -49,7 +49,7 @@ const parseMarkdown = (content: string): React.ReactNode[] => {
   const flushList = () => {
     if (listItems.length > 0) {
       elements.push(
-        <ul key={key++} className="my-2 ml-6 list-disc space-y-1">
+        <ul key={key++} className="my-2 ml-6 list-disc space-y-1 xl:my-3 xl:space-y-2">
           {listItems}
         </ul>
       )
@@ -61,20 +61,20 @@ const parseMarkdown = (content: string): React.ReactNode[] => {
     if (line.startsWith("## ")) {
       flushList()
       elements.push(
-        <h3 key={key++} className="mb-3 mt-4 text-xl font-bold text-gray-900">
+        <h3 key={key++} className="mb-3 mt-4 text-xl font-bold text-gray-900 xl:text-2xl">
           {parseInline(line.slice(3))}
         </h3>
       )
     } else if (line.startsWith("### ")) {
       flushList()
       elements.push(
-        <h4 key={key++} className="mb-2 mt-3 text-lg font-semibold text-gray-900">
+        <h4 key={key++} className="mb-2 mt-3 text-lg font-semibold text-gray-900 xl:text-xl">
           {parseInline(line.slice(4))}
         </h4>
       )
     } else if (line.startsWith("- ")) {
       listItems.push(
-        <li key={key++} className="text-lg">
+        <li key={key++} className="text-lg xl:text-xl">
           {parseInline(line.slice(2))}
         </li>
       )
@@ -83,7 +83,7 @@ const parseMarkdown = (content: string): React.ReactNode[] => {
     } else {
       flushList()
       elements.push(
-        <p key={key++} className="mb-2 text-lg">
+        <p key={key++} className="mb-2 text-lg xl:text-xl">
           {parseInline(line)}
         </p>
       )
@@ -97,22 +97,22 @@ const parseMarkdown = (content: string): React.ReactNode[] => {
 const Discussion = ({ data: { title, content, image } }: Props) => {
   return (
     <div className="flex h-full flex-1 flex-col justify-center">
-      <div className="mx-auto flex h-full w-full max-w-5xl flex-1 flex-col items-center justify-center gap-6 px-4">
-        <h2 className="text-center text-3xl font-bold text-white drop-shadow-lg md:text-4xl lg:text-5xl">
+      <div className="mx-auto flex h-full w-[95%] flex-1 flex-col items-center justify-center gap-6 px-4">
+        <h2 className="text-center text-3xl font-bold text-white drop-shadow-lg md:text-4xl lg:text-5xl xl:text-6xl">
           {title}
         </h2>
 
         {image && (
-          <div className="flex w-full max-w-2xl justify-center">
+          <div className="flex w-full justify-center">
             <img
               src={image}
               alt={title}
-              className="h-auto max-h-[40vh] w-auto max-w-full rounded-lg object-contain"
+              className="h-auto max-h-[35vh] w-auto max-w-full rounded-lg object-contain"
             />
           </div>
         )}
 
-        <div className="w-full max-w-3xl rounded-lg bg-white/95 p-6 shadow-xl">
+        <div className="w-full rounded-lg bg-white/95 p-6 shadow-xl lg:p-8">
           <div className="max-w-none text-gray-800">
             {parseMarkdown(content)}
           </div>

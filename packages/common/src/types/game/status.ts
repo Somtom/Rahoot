@@ -19,7 +19,7 @@ export type Status = (typeof STATUS)[keyof typeof STATUS]
 export type CommonStatusDataMap = {
   SHOW_START: { time: number; subject: string }
   SHOW_PREPARED: { totalAnswers: number; questionNumber: number }
-  SHOW_QUESTION: { question: string; image?: string; cooldown: number }
+  SHOW_QUESTION: { question: string; image?: string; cooldown: number; multiSelect?: boolean }
   SELECT_ANSWER: {
     question: string
     answers: string[]

@@ -102,7 +102,7 @@ const Answers = ({
 
   return (
     <div className="flex h-full flex-1 flex-col justify-between">
-      <div className="mx-auto inline-flex h-full w-full max-w-7xl flex-1 flex-col items-center justify-center gap-5">
+      <div className="mx-auto inline-flex h-full w-[95%] flex-1 flex-col items-center justify-center gap-5">
         {multiSelect && !hasSubmitted && (
           <p className="rounded-full bg-yellow-500 px-4 py-2 text-lg font-bold text-white shadow-lg">
             Select all that apply
@@ -123,7 +123,7 @@ const Answers = ({
       </div>
 
       <div>
-        <div className="mx-auto mb-4 flex w-full max-w-7xl justify-between gap-1 px-2 text-lg font-bold text-white md:text-xl">
+        <div className="mx-auto mb-4 flex w-[95%] justify-between gap-1 px-2 text-lg font-bold text-white md:text-xl">
           <div className="flex flex-col items-center rounded-full bg-black/40 px-4 text-lg font-bold">
             <span className="translate-y-1 text-sm">Time</span>
             <span>{cooldown}</span>
@@ -136,7 +136,7 @@ const Answers = ({
           </div>
         </div>
 
-        <div className="mx-auto mb-4 grid w-full max-w-7xl grid-cols-2 gap-1 rounded-full px-2 text-lg font-bold text-white md:text-xl">
+        <div className="mx-auto mb-4 grid w-[95%] grid-cols-2 gap-1 rounded-full px-2 text-lg font-bold text-white md:text-xl">
           {answers.map((answer, key) =>
             multiSelect ? (
               <AnswerButton
@@ -173,7 +173,7 @@ const Answers = ({
         </div>
 
         {multiSelect && !hasSubmitted && (
-          <div className="mx-auto mb-4 flex w-full max-w-7xl justify-center px-2">
+          <div className="mx-auto mb-4 flex w-[95%] justify-center px-2">
             <Button
               onClick={handleSubmit}
               disabled={selectedAnswers.length === 0}

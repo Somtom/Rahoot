@@ -1,0 +1,20 @@
+{
+  "subject": "Beispiel Quiz",
+  "questions": [
+    {
+      "question": "Was ist die richtige Antwort?",
+      "answers": ["Nein", "Richtige Antwort", "Nein", "Nein"],
+      "solution": 1,
+      "cooldown": 5,
+      "time": 15
+    },
+    {
+      "question": "Welche Antworten sind richtig?",
+      "answers": ["Richtig", "Falsch", "Richtig", "Falsch"],
+      "solution": [0, 2],
+      "multiSelect": true,
+      "cooldown": 5,
+      "time": 20
+    }
+  ]
+}

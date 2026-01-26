@@ -28,7 +28,7 @@ const Result = ({
   }, [sfxResults])
 
   return (
-    <section className="anim-show relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center">
+    <section className="anim-show relative mx-auto flex w-[95%] flex-1 flex-col items-center justify-center">
       {correct ? (
         <CricleCheck className="aspect-square max-h-60 w-full" />
       ) : (

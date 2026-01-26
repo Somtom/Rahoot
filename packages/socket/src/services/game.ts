@@ -347,6 +347,7 @@ class Game {
       question: question.question,
       image: question.image,
       cooldown: question.cooldown,
+      multiSelect: question.multiSelect,
     })
 
     await sleep(question.cooldown)

@@ -53,7 +53,7 @@ const Room = ({ data: { text, inviteCode } }: Props) => {
   }
 
   return (
-    <section className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-2">
+    <section className="relative mx-auto flex w-[95%] flex-1 flex-col items-center justify-center px-2">
       <div className="mb-6 flex flex-col items-center gap-4 md:flex-row md:gap-8">
         <div className="rotate-3 rounded-md bg-white px-6 py-4 text-6xl font-extrabold">
           {inviteCode}

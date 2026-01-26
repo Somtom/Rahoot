@@ -2,6 +2,7 @@
 
 import { DiscussionSlide, Quizz } from "@rahoot/common/types/game"
 import AnswerButton from "@rahoot/web/components/AnswerButton"
+import QuestionHeader from "@rahoot/web/components/game/QuestionHeader"
 import Discussion from "@rahoot/web/components/game/states/Discussion"
 import { ANSWERS_COLORS, ANSWERS_ICONS } from "@rahoot/web/utils/constants"
 import clsx from "clsx"
@@ -27,27 +28,15 @@ const QuestionView = ({ question }: { question: Question }) => {
 
   return (
     <div className="flex h-full flex-1 flex-col justify-between">
-      <div className="mx-auto inline-flex h-full w-full max-w-7xl flex-1 flex-col items-center justify-center gap-5 px-4">
-        {question.multiSelect && (
-          <p className="rounded-full bg-yellow-500 px-4 py-2 text-lg font-bold text-white shadow-lg">
-            Multiple answers
-          </p>
-        )}
-
-        <h2 className="text-center text-2xl font-bold text-white drop-shadow-lg md:text-4xl lg:text-5xl">
-          {question.question}
-        </h2>
-
-        {Boolean(question.image) && (
-          <img
-            alt={question.question}
-            src={question.image}
-            className="m-4 h-full max-h-[300px] min-h-[150px] w-auto rounded-md"
-          />
-        )}
+      <div className="mx-auto inline-flex h-full w-[95%] flex-1 flex-col items-center justify-center gap-5 px-4">
+        <QuestionHeader
+          question={question.question}
+          image={question.image}
+          multiSelect={question.multiSelect}
+        />
       </div>
 
-      <div className="mx-auto mb-8 grid w-full max-w-7xl grid-cols-2 gap-2 px-4 text-lg font-bold text-white md:text-xl">
+      <div className="mx-auto mb-8 grid w-[95%] grid-cols-2 gap-2 px-4 text-lg font-bold text-white md:text-xl">
         {question.answers.map((answer, key) => {
           const isCorrect = solutionIndices.includes(key)
           return (
